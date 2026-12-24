@@ -362,6 +362,56 @@ h1 {
   background-color: var(--red);
   box-shadow: 5px 5px 0 var(--ink), 5px 5px 0 1px rgba(23, 20, 18, .3);
 }
+.charge-photo {
+  position: relative;
+  margin: 0 0 clamp(1.35rem, 2.6vw, 1.9rem);
+  padding: clamp(6px, .8vw, 10px);
+  background-color: var(--brass);
+  border: 2px solid var(--brass-light);
+  box-shadow:
+    0 0 0 2px var(--brass-dark),
+    0 0 0 4px var(--ink),
+    8px 9px 0 4px var(--red),
+    8px 9px 0 5px var(--ink),
+    13px 15px 0 5px rgba(15, 10, 8, .34);
+  transform: rotate(-.45deg);
+}
+.charge-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1344 / 756;
+  object-fit: cover;
+  border: 1px solid var(--ink);
+  filter: sepia(.16) saturate(.94) contrast(1.05);
+}
+.charge-photo figcaption {
+  position: absolute;
+  left: clamp(14px, 2vw, 26px);
+  bottom: clamp(14px, 2vw, 26px);
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  max-width: calc(100% - 2 * clamp(14px, 2vw, 26px));
+  padding: .42em .8em .38em;
+  background-color: var(--paper-hi);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: clamp(.72rem, 1.2vw, .86rem);
+  line-height: 1.25;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-1.3deg);
+}
+.charge-photo figcaption span {
+  flex: none;
+  padding-right: .7em;
+  border-right: 1px solid rgba(23, 20, 18, .4);
+  color: var(--red);
+  font-size: .82em;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
 .clock-head {
   display: flex;
   flex-wrap: wrap;
@@ -1014,6 +1064,10 @@ body.has-overlay { overflow: hidden; }
 
       <section class="clause clause--charge" aria-labelledby="charge-heading">
         <h2 class="clause__label" id="charge-heading"><span class="clause__no" aria-hidden="true">I</span>The charge</h2>
+        <figure class="charge-photo">
+          <img src="charge-court.jpg" width="1344" height="756" alt="The accused in a dark t-shirt, holding a glowing phone and a stack of law books, is confronted by an advocate in a black gown gesturing at him in a wood-panelled courtroom." decoding="async">
+          <figcaption><span>Exhibit P-1</span>The accused (left), caught mid-scroll.</figcaption>
+        </figure>
         <p class="charge"><span class="charge__cap">T</span>hat the accused, with full knowledge of his viva date, did wilfully scroll his phone, sleep in the afternoon, and say 'kal theke porbo'.</p>
         <p class="charge charge--second"><span class="charge__count">Count II</span><span class="charge__cap charge__cap--red">F</span>urther, that the accused, not content with wasting his own time, did set himself up as a girl eater: fishing for attention from every girl in sight, practising as a playboy without a licence, and leaving a trail of seen-zoned messages across the city.</p>
       </section>
