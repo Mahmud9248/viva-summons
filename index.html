@@ -576,6 +576,45 @@ h1 {
   gap: 1.7rem;
   padding: .25rem 0 .6rem;
 }
+.fate-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 24rem;
+}
+.fate-col .fail-wrap { max-width: none; }
+.fail-note {
+  display: flex;
+  align-items: flex-start;
+  gap: .45rem;
+  max-width: 22rem;
+  margin: .1rem 0 0;
+  color: var(--ink);
+  font-size: clamp(.86rem, 1.15vw, .95rem);
+  line-height: 1.4;
+  text-align: left;
+}
+.fail-note__icon {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: .08em;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fail-note b {
+  color: var(--red);
+  font-size: .8em;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fail-note strong { font-weight: 700; }
 .btn {
   -webkit-appearance: none;
   appearance: none;
@@ -744,7 +783,7 @@ body.has-overlay { overflow: hidden; }
 .portrait {
   position: relative;
   flex: none;
-  width: min(68vw, 400px);
+  width: min(37vw, 190px);
   max-width: 100%;
   margin: 0;
   padding: 10px;
@@ -788,10 +827,59 @@ body.has-overlay { overflow: hidden; }
   padding: .24em .45em .16em .5em;
   color: var(--ledger);
   border: 4px double var(--ledger);
-  font-size: clamp(1.3rem, 4.4vw, 2.1rem);
+  font-size: clamp(1.05rem, 3.6vw, 2.1rem);
   letter-spacing: .09em;
   transform: rotate(7deg);
   box-shadow: 3px 4px 0 rgba(0, 0, 0, .6), 0 0 0 1px var(--ink);
+}
+.pass__gallery {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: .95rem 1.4rem;
+  width: 100%;
+}
+.pals { display: contents; }
+.pals__mat {
+  width: min(37vw, 190px);
+  padding: clamp(6px, .7vw, 9px);
+  background-color: var(--brass);
+  border: 2px solid var(--brass-light);
+  box-shadow:
+    0 0 0 2px var(--brass-dark),
+    0 0 0 4px var(--ink),
+    9px 11px 0 3px var(--ledger),
+    9px 11px 0 4px var(--ink),
+    14px 17px 0 4px rgba(0, 0, 0, .5);
+  transform: rotate(1.3deg);
+}
+.pals__mat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 864 / 1152;
+  object-fit: contain;
+  border: 1px solid var(--ink);
+}
+.pals figcaption {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 24rem;
+  text-align: center;
+  color: var(--paper);
+  font-size: clamp(.78rem, 1.15vw, .9rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.pals figcaption strong {
+  display: block;
+  margin-bottom: .15rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.08rem, 1.6vw, 1.32rem);
+  line-height: 1.15;
+  color: var(--brass-light);
 }
 .pass__copy {
   display: flex;
@@ -1001,20 +1089,39 @@ body.has-overlay { overflow: hidden; }
   .fate-actions {
     display: grid;
     grid-template-columns: 1.12fr 1fr;
-    align-items: center;
+    align-items: start;
     gap: clamp(1.6rem, 4vw, 3rem);
   }
   .btn, .fail-wrap { width: 100%; max-width: none; }
+  .fate-col { max-width: none; align-items: flex-start; }
+  .fail-note { padding-left: .35rem; }
 }
 @media (min-width: 980px) {
-  .pass__inner { flex-direction: row; gap: clamp(3rem, 6vw, 5.5rem); }
-  .pass__copy { flex: 0 1 25rem; align-items: flex-start; max-width: 26rem; text-align: left; }
+  .pass__inner { flex-direction: row; gap: clamp(2rem, 4vw, 4rem); max-width: 1240px; }
+  .pass__gallery {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(1.4rem, 2.4vw, 2.2rem);
+    width: auto;
+    flex: 0 1 auto;
+  }
+  .pals {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .95rem;
+    width: clamp(195px, 21vw, 300px);
+  }
+  .pals__mat { width: 100%; }
+  .pals figcaption { max-width: 19rem; }
+  .portrait { width: clamp(195px, 21vw, 300px); margin-top: 1.15rem; }
+  .pass__copy { flex: 0 1 24rem; align-items: flex-start; max-width: 24rem; text-align: left; }
   .pass__copy .caption { font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.5; }
   .pass__copy .caption strong { font-size: clamp(2.25rem, 3.5vw, 3rem); }
 }
 @media (max-height: 720px) and (max-width: 979px) {
   .pass__inner { gap: 1.15rem; padding-top: 1.3rem; padding-bottom: 1.3rem; }
-  .portrait { width: min(60vw, 330px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -1145,7 +1252,13 @@ body.has-overlay { overflow: hidden; }
         <h2 class="clause__label" id="fate-heading"><span class="clause__no" aria-hidden="true">IV</span>Choose your fate</h2>
         <div class="fate-actions">
           <button type="button" class="btn btn--pass" id="passBtn">I will pass</button>
-          <span class="fail-wrap"><button type="button" class="btn btn--fail" id="failBtn">I will fail</button></span>
+          <div class="fate-col">
+            <span class="fail-wrap"><button type="button" class="btn btn--fail" id="failBtn">I will fail</button></span>
+            <p class="fail-note">
+              <svg class="fail-note__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7.5" rx="2"/><rect x="17" y="13" width="4.5" height="7.5" rx="2"/></svg>
+              <span><b>Caution:</b> put your headphones on before meeting <strong>Cheeky</strong>.</span>
+            </p>
+          </div>
         </div>
       </section>
     </article>
@@ -1159,12 +1272,20 @@ body.has-overlay { overflow: hidden; }
 
 <div class="overlay overlay--pass" id="passOverlay" role="dialog" aria-modal="true" aria-labelledby="passCaption" tabindex="-1" hidden>
   <div class="pass__inner">
-    <figure class="portrait">
-      <div class="portrait__mat">
-        <img src="image_c54c3ee3.jpg" width="895" height="1120" alt="Farhan Islam Jisan wearing an advocate's black gown and white bands, smiling in a wood-panelled courtroom.">
-      </div>
-      <span class="stamp stamp--enrolled">ENROLLED</span>
-    </figure>
+    <div class="pass__gallery">
+      <figure class="portrait">
+        <div class="portrait__mat">
+          <img src="image_c54c3ee3.jpg" width="895" height="1120" alt="Farhan Islam Jisan wearing an advocate's black gown and white bands, smiling in a wood-panelled courtroom.">
+        </div>
+        <span class="stamp stamp--enrolled">ENROLLED</span>
+      </figure>
+      <figure class="pals">
+        <div class="pals__mat">
+          <img src="friends-pass.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Seven friends in matching white 'Friend of Advocate' t-shirts, grinning together outside a red-brick campus building.">
+        </div>
+        <figcaption><strong>Seven friends, already proud.</strong> They printed the t-shirts before the verdict.</figcaption>
+      </figure>
+    </div>
     <div class="pass__copy">
       <p class="caption" id="passCaption"><strong>Learned Advocate Farhan Islam Jisan.</strong> Looks expensive. Keep studying, this is only a preview.</p>
       <button type="button" class="back-btn" data-close>Go back and study</button>
